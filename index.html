@@ -3,118 +3,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOP GAME SPIKER - Uy Tín Số 1 Việt Nam</title>
+    <title>SHOP GAME SPIKER - QUANG</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Bảng màu Gaming mới cho Quang */
-        :root {
-            --primary: #0f172a; /* Nền chính - Navy đậm */
-            --secondary: #1e293b; /* Nền Card/Menu - Navy sáng hơn */
-            --accent-blue: #3b82f6; /* Điểm nhấn Xanh dương */
-            --accent-purple: #8b5cf6; /* Điểm nhấn Tím */
-            --vip-yellow: #facc15; /* Màu VIP - Vàng kim */
-            --text-light: #f1f5f9; /* Văn bản chính */
-            --text-gray: #94a3b8; /* Văn bản phụ */
-        }
-        body { background-color: var(--primary); color: var(--text-light); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        /* Hiệu ứng di chuột vào Card sản phẩm */
-        .acc-item:hover { 
-            transform: translateY(-10px); 
-            transition: all 0.4s ease-out;
-            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2), 0 5px 15px rgba(139, 92, 246, 0.1);
-        }
-
-        /* Bo tròn và bóng đổ cho Card */
-        .acc-item { border: 1px solid rgba(255,255,255,0.05); }
-
-        /* Nhãn VIP nổi bật */
-        .vip-badge { border: 2px solid var(--vip-yellow); color: #000; position: absolute; top: -10px; right: -10px; transform: rotate(15deg); font-weight: bold; padding: 2px 10px; border-radius: 8px; }
-
+        body { background-color: #020617; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); }
+        .acc-card:hover { transform: translateY(-8px); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 25px rgba(59, 130, 246, 0.4); }
+        .btn-glow:hover { box-shadow: 0 0 15px rgba(59, 130, 246, 0.6); }
+        /* Hiệu ứng ẩn hiện mượt */
+        .category-item { transition: all 0.5s ease; }
+        .hidden-item { display: none !important; opacity: 0; }
     </style>
 </head>
-<body class="p-0 m-0">
-    
-    <header class="p-8 text-center bg-slate-950 border-b border-slate-800">
-        <h1 class="text-4xl font-extrabold tracking-tight mb-3">
-            <span class="text-blue-500">SHOP GAME</span> <span class="text-purple-500">SPIKER</span>
+<body class="pb-20">
+
+    <header class="py-10 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-blue-600/10 blur-[100px] rounded-full -top-24 -left-24 w-96 h-96"></div>
+        <h1 class="text-5xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+            SHOP GAME SPIKER
         </h1>
-        <p class="text-gray-400 text-base max-w-2xl mx-auto">
-            "Uy Tín Tạo Nên Thương Hiệu - Hỗ Trợ 24/7 - Giao Dịch Nhanh Chóng - Bảo Mật Tuyệt Đối!"
-        </p>
+        <p class="text-slate-400 mt-3 font-medium tracking-widest uppercase text-xs">Uy Tín Tạo Nên Thương Hiệu - Hỗ Trợ 24/7</p>
     </header>
 
-    <nav class="container mx-auto mt-10 mb-16 p-3 bg-slate-900 rounded-full border border-slate-800 flex justify-center gap-2 max-w-3xl">
-        <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-8 rounded-full transition text-sm">TẤT CẢ</a>
-        <a href="#" class="bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold py-2.5 px-8 rounded-full transition text-sm">ACC VIP</a>
-        <a href="#" class="bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold py-2.5 px-8 rounded-full transition text-sm">ACC THƯỜNG</a>
-        <a href="#" class="bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold py-2.5 px-8 rounded-full transition text-sm">ACC CLONE SARA</a>
+    <nav class="flex flex-wrap justify-center gap-3 mb-12 sticky top-5 z-40 px-4">
+        <button onclick="filterAcc('all')" class="bg-blue-600 px-6 py-2 rounded-lg font-bold text-sm btn-glow transition">TẤT CẢ</button>
+        <button onclick="filterAcc('vip')" class="bg-slate-800 hover:bg-yellow-600 px-6 py-2 rounded-lg font-bold text-sm transition">ACC VIP</button>
+        <button onclick="filterAcc('thuong')" class="bg-slate-800 hover:bg-blue-500 px-6 py-2 rounded-lg font-bold text-sm transition">ACC THƯỜNG</button>
+        <button onclick="filterAcc('clone')" class="bg-slate-800 hover:bg-purple-600 px-6 py-2 rounded-lg font-bold text-sm transition text-nowrap">ACC CLONE SARA</button>
     </nav>
 
-    <main class="container mx-auto px-4 pb-20">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10">
+    <main class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
-            <div class="acc-item bg-slate-900 p-5 rounded-3xl relative">
-                <div class="vip-badge bg-yellow-500 text-sm">VIP</div>
-                
-                <h3 class="font-bold text-lg mb-3 text-yellow-400">Acc VIP #3605</h3>
-                
-                <div class="relative overflow-hidden rounded-xl group">
-                    <img src="images/v1.jpg" alt="Acc VIP 3605" class="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-110">
-                    <button class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-xs px-2.5 py-1 rounded font-medium">Xem thêm ảnh</button>
-                </div>
-                
-                <div class="flex justify-between items-center mt-6 mb-4">
-                    <p class="text-slate-400 text-xs italic">Full S-Rank, Nishikawa Max.</p>
-                    <span class="text-green-400 font-extrabold text-xl">400.000đ</span>
-                </div>
-                
-                <button onclick="openPurchaseModal('#3605', '400.000')" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-purple-600 hover:to-blue-600 text-white font-black py-3 rounded-xl transition-all duration-300 text-lg shadow-lg">MUA NGAY</button>
+        <div class="category-item vip acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-yellow-500 text-black text-[10px] font-black px-2 py-0.5 rounded italic">VIP</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc VIP #3605</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3605.jpg" class="w-full h-52 object-cover" alt="Acc 3605">
             </div>
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-slate-400 text-xs italic">Xem ảnh ct: <a href="3605m1.jpg" class="text-blue-400">1</a>, <a href="3605m2.jpg" class="text-blue-400">2</a></span>
+                <span class="text-green-400 font-black text-xl">400.000đ</span>
+            </div>
+            <button onclick="buyAcc('3605', '400.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest btn-glow">MUA NGAY</button>
+        </div>
 
+        <div class="category-item vip acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-yellow-500 text-black text-[10px] font-black px-2 py-0.5 rounded italic">VIP</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc VIP #3610</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3610.jpg" class="w-full h-52 object-cover" alt="Acc 3610">
             </div>
+            <div class="flex justify-between items-center mb-4 text-green-400 font-black text-xl w-full justify-end">
+                700.000đ
+            </div>
+            <button onclick="buyAcc('3610', '700.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest">MUA NGAY</button>
+        </div>
+
+        <div class="category-item thuong acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-blue-500 text-white text-[10px] font-black px-2 py-0.5 rounded italic text-nowrap">THƯỜNG</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc Ngon Giá Rẻ #3606</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3606.jpg" class="w-full h-52 object-cover">
+            </div>
+            <div class="flex justify-between items-center mb-4 text-green-400 font-black text-xl w-full justify-end">
+                150.000đ
+            </div>
+            <button onclick="buyAcc('3606', '150.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest">MUA NGAY</button>
+        </div>
+
+        <div class="category-item thuong acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-blue-500 text-white text-[10px] font-black px-2 py-0.5 rounded italic text-nowrap">THƯỜNG</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc Ngon Giá Rẻ #3607</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3607.jpg" class="w-full h-52 object-cover">
+            </div>
+            <div class="flex justify-between items-center mb-4 text-green-400 font-black text-xl w-full justify-end">
+                250.000đ
+            </div>
+            <button onclick="buyAcc('3607', '250.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest">MUA NGAY</button>
+        </div>
+
+        <div class="category-item thuong acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-blue-500 text-white text-[10px] font-black px-2 py-0.5 rounded italic text-nowrap">THƯỜNG</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc Ngon Giá Rẻ #3608</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3608.jpg" class="w-full h-52 object-cover">
+            </div>
+            <div class="flex justify-between items-center mb-4 text-green-400 font-black text-xl w-full justify-end">
+                270.000đ
+            </div>
+            <button onclick="buyAcc('3608', '270.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest">MUA NGAY</button>
+        </div>
+
+        <div class="category-item clone acc-card glass-card rounded-2xl overflow-hidden p-4 relative">
+            <span class="absolute top-2 right-2 bg-purple-600 text-white text-[10px] font-black px-2 py-0.5 rounded italic text-nowrap">SARA CLONE</span>
+            <h3 class="text-center font-bold text-lg mb-3">Acc Clone Sara #3609</h3>
+            <div class="rounded-xl overflow-hidden mb-4">
+                <img src="3609.jpg" class="w-full h-52 object-cover">
+            </div>
+            <div class="flex justify-between items-center mb-4 text-green-400 font-black text-xl w-full justify-end">
+                110.000đ
+            </div>
+            <button onclick="buyAcc('3609', '110.000')" class="w-full bg-blue-600 py-3 rounded-xl font-black uppercase tracking-widest">MUA NGAY</button>
+        </div>
+
     </main>
 
-    <div id="purchaseModal" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300 opacity-0">
-        <div class="bg-slate-900 p-8 rounded-3xl border border-blue-900/50 max-w-lg w-full relative shadow-2xl">
-            <button onclick="closePurchaseModal()" class="absolute top-4 right-4 text-slate-500 hover:text-white text-3xl">&times;</button>
-            <h4 class="text-3xl font-black text-center mb-6 text-blue-400">THANH TOÁN</h4>
-            
-            <div class="text-center text-slate-300 space-y-4 mb-8 text-base">
-                <p>Mã Acc của bạn: <strong id="modalAccCode" class="text-yellow-400 text-lg">#3605</strong></p>
-                <p>Số tiền cần thanh toán: <strong id="modalAccPrice" class="text-green-400 text-2xl">400.000đ</strong></p>
-                <p>Vui lòng chuyển khoản đến tài khoản:</p>
-                <p>Số TK: <strong class="text-white text-xl">123456789</strong><br>
-                Ngân hàng: <strong class="text-white">Vietcombank</strong><br>
-                Chủ TK: <strong class="text-white">QUANG XUAN</strong></p>
-                <p class="font-bold text-lg">Nội dung: SPIKER [Mã Acc của bạn]</p>
-                <p class="text-yellow-500 font-bold">Sau khi chuyển khoản, vui lòng nhắn tin trực tiếp cho chủ shop qua Facebook.</p>
-            </div>
-            
-            <a href="https://www.facebook.com/quang.xuan.81544" target="_blank" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-black py-4 rounded-full transition-all block text-center text-lg shadow-lg">NHẮN TIN CHO CHỦ SHOP</a>
+    <div id="modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card max-w-md w-full p-8 rounded-3xl text-center border-t-4 border-blue-500">
+            <h4 class="text-2xl font-black mb-2" id="modalTitle">ACC VIP #3605</h4>
+            <p class="text-slate-400 text-sm mb-6">Để hoàn tất thanh toán và nhận thông tin tài khoản, bạn vui lòng nhắn tin trực tiếp cho chủ shop qua Facebook bên dưới.</p>
+            <a href="https://www.facebook.com/quang.xuan.81544" target="_blank" class="block w-full bg-blue-600 py-4 rounded-full font-black text-lg shadow-lg shadow-blue-500/20 hover:scale-105 transition">NHẮN TIN CHO CHỦ SHOP</a>
+            <button onclick="closeModal()" class="mt-6 text-slate-500 hover:text-white font-bold">Đóng</button>
         </div>
     </div>
 
-    <footer class="text-center py-16 border-t border-slate-800 text-slate-500 bg-slate-950">
-        <p class="font-bold text-slate-400 mb-2 tracking-widest uppercase">SHOP SPIKER - QUANG THE SPIKE</p>
-        <p>&copy; 2026 Toàn bộ bản quyền thuộc về Spiker Team.</p>
-        <p class="text-xs">Chịu trách nhiệm nội dung: Quang Xuân.</p>
+    <footer class="mt-20 text-center text-slate-500 text-xs">
+        <p>&copy; 2026 Shop Spiker. Designed by Spiker Team.</p>
+        <p>Giao dịch uy tín - Tài khoản sạch 100% - Hỗ trợ bảo hành trọn đời.</p>
     </footer>
 
     <script>
-        /* JavaScript để điều khiển Modal */
-        function openPurchaseModal(accCode, price) {
-            document.getElementById('modalAccCode').innerText = accCode;
-            document.getElementById('modalAccPrice').innerText = price + 'đ';
-            const modal = document.getElementById('purchaseModal');
-            modal.classList.remove('hidden');
-            setTimeout(() => { modal.classList.add('opacity-100'); }, 10);
+        function filterAcc(category) {
+            const items = document.querySelectorAll('.category-item');
+            items.forEach(item => {
+                if (category === 'all') {
+                    item.classList.remove('hidden-item');
+                } else {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('hidden-item');
+                    } else {
+                        item.classList.add('hidden-item');
+                    }
+                }
+            });
         }
 
-        function closePurchaseModal() {
-            const modal = document.getElementById('purchaseModal');
-            modal.classList.remove('opacity-100');
-            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        function buyAcc(id, price) {
+            document.getElementById('modalTitle').innerText = "ACC #" + id + " - " + price + "đ";
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
         }
     </script>
 </body>
