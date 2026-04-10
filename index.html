@@ -3,61 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop Game TCS - Uy Tín Số 1</title>
+    <title>Shop TCS - Quang - Shop The Spike Cross</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { background-color: #0f172a; color: white; }
         .game-card:hover { transform: translateY(-5px); transition: 0.3s; }
+        .hero-bg {
+            background-image: url('https://via.placeholder.com/1920x1080?text=The+Spike+Cross+Gameplay'); /* Link hình nền game nếu có */
+            background-size: cover;
+            background-position: center;
+        }
     </style>
 </head>
 <body>
     <nav class="p-5 bg-slate-900 flex justify-between items-center border-b border-slate-700">
-        <h1 class="text-2xl font-bold text-blue-500">SHOP TCS</h1>
+        <div class="flex items-baseline gap-2">
+            <h1 class="text-2xl font-bold text-blue-500">SHOP TCS</h1>
+            <span class="text-slate-500">- By Quang</span>
+        </div>
         <ul class="flex gap-6">
             <li><a href="#" class="hover:text-blue-400">Trang chủ</a></li>
-            <li><a href="#" class="hover:text-blue-400">Nạp thẻ</a></li>
+            <li><a href="#" class="hover:text-blue-400">Gói Nạp K Coin</a></li>
             <li><a href="#" class="hover:text-blue-400">Liên hệ</a></li>
         </ul>
     </nav>
 
-    <header class="text-center py-16 bg-gradient-to-b from-slate-900 to-slate-800">
-        <h2 class="text-4xl font-extrabold mb-4">HỆ THỐNG BÁN ACC GAME TỰ ĐỘNG</h2>
-        <p class="text-slate-400">An toàn - Nhanh chóng - Bảo mật</p>
+    <header class="text-center py-24 bg-gradient-to-b from-slate-900 to-slate-800 hero-bg">
+        <h2 class="text-5xl font-extrabold mb-4 drop-shadow-lg text-blue-400">CỬA HÀNG THE SPIKE CROSS SỐ 1 VN</h2>
+        <p class="text-slate-200 text-xl font-medium">Sở hữu ngay đội hình S Rank mở khóa tất cả kỹ năng. Uy tín - Bảo mật.</p>
+        <p class="text-slate-400 mt-2">Quang Shop - Đồng hành cùng đam mê bóng chuyền của bạn.</p>
     </header>
 
     <main class="container mx-auto px-4 py-10">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
-                <img src="https://via.placeholder.com/400x225" alt="Liên Quân">
-                <div class="p-5 text-center">
-                    <h3 class="text-xl font-bold mb-2">LIÊN QUÂN MOBILE</h3>
-                    <p class="text-slate-400 mb-4">Đang có: 150 Acc</p>
-                    <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold w-full">XEM NGAY</button>
+        <h2 class="text-3xl font-bold text-center mb-10 text-slate-100">CÁC GÓI ĐỘI HÌNH & TÀI KHOẢN</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg">
+                <img src="https://via.placeholder.com/400x225?text=Full+S+Rank+Squad" alt="The Spike Full S-Rank">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-blue-300">TÀI KHOẢN FULL S-RANK</h3>
+                    <p class="text-slate-400 mb-5">
+                        ✓Bảo hành tài khoản, bao back game .
+                    </p>
+                    <button class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-bold w-full text-lg">XEM NGAY</button>
                 </div>
             </div>
 
-            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
-                <img src="https://via.placeholder.com/400x225" alt="The Spike">
-                <div class="p-5 text-center">
-                    <h3 class="text-xl font-bold mb-2">THE SPIKE CROSS</h3>
-                    <p class="text-slate-400 mb-4">Đang có: 80 Acc</p>
-                    <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold w-full">XEM NGAY</button>
+            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg">
+                <img src="https://via.placeholder.com/400x225?text=Unlock+All+Skills+%26+Skins" alt="Unlock Skills">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-blue-300">TRỌN BỘ SIÊU PHẨM</h3>
+                    <p class="text-slate-400 mb-5">
+                        ✓ Mở khóa Full Kỹ thuật đặc biệt cho mọi cầu thủ<br>
+                        ✓ Mở khóa tất cả trang phục và phụ kiện<br>
+                        ✓ Nhận ngay 1000 K Coin.
+                    </p>
+                    <button class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-bold w-full text-lg">MUA NGAY</button>
                 </div>
             </div>
 
-            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700">
-                <img src="https://via.placeholder.com/400x225" alt="Free Fire">
-                <div class="p-5 text-center">
-                    <h3 class="text-xl font-bold mb-2">FREE FIRE</h3>
-                    <p class="text-slate-400 mb-4">Đang có: 200 Acc</p>
-                    <button class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-bold w-full">XEM NGAY</button>
+            <div class="game-card bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg">
+                <img src="https://via.placeholder.com/400x225?text=Gói+Nạp+K+Coin+Siêu+Rẻ" alt="Nap K Coin">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-blue-300">NẠP 'K COIN' SIÊU TỐC</h3>
+                    <p class="text-slate-400 mb-5">
+                        ✓ Nhận ngay K Coin giá rẻ nhất thị trường<br>
+                        ✓ Nạp an toàn qua mã QR<br>
+                        ✓ Xử lý tự động trong 5 phút.
+                    </p>
+                    <button class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg font-bold w-full text-lg">LIÊN HỆ QUANG</button>
                 </div>
             </div>
+            
         </div>
     </main>
 
     <footer class="text-center py-10 border-t border-slate-800 text-slate-500">
-        <p>&copy; 2026 Shop TCS - Thiết kế bởi Huy</p>
+        <p>&copy; 2026 Shop TCS - Quang. Toàn bộ bản quyền được bảo lưu.</p>
     </footer>
 </body>
 </html>
